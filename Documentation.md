@@ -5,6 +5,7 @@ SpecFlow.Assist.Dynamic helps you to keep your steps definitions small and to th
 This is not needed with the use of SpecFlow.Assist.Dynamic.
 
 * [[Installation]] 
-* Usages
-*     [[Table to dynamic instance]]
+* Usage:
+* [[Table to dynamic instance]]
+* [[Table to dynamic set]]
 * Conventions
