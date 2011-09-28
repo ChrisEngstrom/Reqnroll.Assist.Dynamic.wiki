@@ -6,8 +6,8 @@ This is not needed with the use of SpecFlow.Assist.Dynamic.
 
 * [[Installation]] 
 * Usage:
-** [[Table to dynamic instance]]
-** [[Table to dynamic set]]
-** [[Compare table to dynamic instance]]
-** [[Compare table to dynamic set]]
-* Conventions used
+* [[Table to dynamic instance]]
+* [[Table to dynamic set]]
+* [[Compare table to dynamic instance]]
+* [[Compare table to dynamic set]]
+* [[Conventions used]]
