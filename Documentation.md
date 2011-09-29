@@ -11,7 +11,3 @@ This is not needed with the use of SpecFlow.Assist.Dynamic that creates dynamic 
 * [[Compare table to dynamic instance]]
 * [[Compare table to dynamic set]]
 * [[Conventions used]]
-
-Marcus lista   
-* marcus 1
-* * marcus 2
