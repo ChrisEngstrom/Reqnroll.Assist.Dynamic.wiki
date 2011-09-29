@@ -27,7 +27,8 @@ And then comparing it using the following step definitions:
     {
         try
         {
-            **table.CompareToDynamicInstance((object)State.OriginalInstance);**
+            // COMPARISION DONE HERE
+            table.CompareToDynamicInstance((object)State.OriginalInstance);
         }
         catch (DynamicInstanceComparisonException ex)
         {
@@ -39,4 +40,6 @@ And then comparing it using the following step definitions:
     public void NoException()
     {
         _exception.Should().Be.Null();
-    }
+    }  
+
+Please not that an cast to object is made for the comparison. This has to do with the fact that extension methods and dynamic parameters doesn't play nice together. 
