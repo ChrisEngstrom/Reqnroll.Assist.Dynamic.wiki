@@ -27,7 +27,7 @@ And then comparing it using the following step definitions:
     {
         try
         {
-            table.CompareToDynamicInstance((object)State.OriginalInstance);
+            **table.CompareToDynamicInstance((object)State.OriginalInstance);**
         }
         catch (DynamicInstanceComparisonException ex)
         {
