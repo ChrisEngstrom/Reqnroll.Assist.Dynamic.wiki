@@ -20,7 +20,7 @@ Then you can use this code to create a list of dynamic objects
         var set = table.CreateDynamicSet().ToList();   
     }  
 
-And then use the elements in the same manner as for instances created from a table (see [[sdfsdfs]]):  
+And then use the elements in the same manner as for instances created from a table (see [[Table to dynamic instance]]):  
 
     [Then(@"the (\d+) item should have Age equal to '(\d+)'")]
     public void y(int itemNumber, int expectedAge)
