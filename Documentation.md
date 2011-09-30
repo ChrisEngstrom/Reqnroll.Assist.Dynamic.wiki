@@ -5,9 +5,10 @@ SpecFlow.Assist.Dynamic helps you to keep your steps definitions small and to th
 This is not needed with the use of SpecFlow.Assist.Dynamic that creates dynamic types for you from the tables in your scenarios.
 
 * [[Installation]] 
-* [[Table to dynamic instance]]
-* [[Table to dynamic set]]
-* [[Compare table to dynamic instance]]
-* [[Compare table to dynamic set]]
+* Usages:
+    * [[Table to dynamic instance]]
+    * [[Table to dynamic set]]
+    * [[Compare table to dynamic instance]]
+    * [[Compare table to dynamic set]]
+    * [[Step transformations]]
 * [[Conventions used]]
-* [[Step transformations]]
