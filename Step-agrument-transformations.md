@@ -1,1 +1,0 @@
-If you want to keep it really short you can use the step transformations that comes with SpecFlow.Assist.Dynamic. A step argument transformation is a way to get typed object for a certain pattern in a Given/When/Then-attribute - see the 
