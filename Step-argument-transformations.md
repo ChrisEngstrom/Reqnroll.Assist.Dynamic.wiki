@@ -17,7 +17,8 @@ Scenario:
             | Marcus | 39  | 1972-10-09 | 1.96             |
         Then the Name property should equal 'Marcus'  
 
-Step:   
+Step:  
+
     private dynamic _instance;
     [Given(@"I create a dynamic instance from this table using step argument transformation")]
     public void c(dynamic instance)
