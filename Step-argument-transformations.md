@@ -9,12 +9,13 @@ To use these add the following to your app.config-file (under the <specFlow>-nod
     </stepAssemblies>
 
 Using this step arguments transformation is then as easy as:  
-Scenario:
-Scenario: Test property with step argrument transformation
-	Given I create a dynamic instance from this table using step argument transformation
-		| Name   | Age | Birth date | Length in meters |
-		| Marcus | 39  | 1972-10-09 | 1.96             |
-	Then the Name property should equal 'Marcus'
+Scenario:  
+
+    Scenario: Test property with step argrument transformation
+        Given I create a dynamic instance from this table using step argument transformation
+            | Name   | Age | Birth date | Length in meters |
+            | Marcus | 39  | 1972-10-09 | 1.96             |
+        Then the Name property should equal 'Marcus'  
 
 Step:   
     private dynamic _instance;
