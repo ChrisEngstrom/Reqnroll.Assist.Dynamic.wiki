@@ -10,5 +10,5 @@ This is not needed with the use of SpecFlow.Assist.Dynamic that creates dynamic 
     * [[Table to dynamic set]]
     * [[Compare table to dynamic instance]]
     * [[Compare table to dynamic set]]
-    * [[Step transformations]]
+    * [[Step argument transformations]]
 * [[Conventions used]]
