@@ -8,6 +8,8 @@ To use these add the following to your app.config-file (under the <specFlow>-nod
         <stepAssembly assembly="SpecFlow.Assist.Dynamic" /> 
     </stepAssemblies>
 
+That configuration is added by default with the NuGet installation script.
+
 Using this step arguments transformation is then as easy as:  
 Scenario:  
 
