@@ -9,4 +9,4 @@ When translating column names to properties spaces are removed and each new word
 
 ## Property type conversions
 
-I had an idea for converting into some common types. I'm still not sure that it's a good idea but right now properties will be converted into DateTime, double and int. It does a TryParse for each and falls back to ordinary strings if nothing fits.
+I had an idea for converting into some common types. I'm still not sure that it's a good idea but right now properties will be converted into DateTime, double, bool and int. It does a TryParse for each and falls back to ordinary strings if nothing fits.
