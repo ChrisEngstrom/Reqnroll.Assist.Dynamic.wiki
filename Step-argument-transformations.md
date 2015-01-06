@@ -3,34 +3,36 @@ If you want to keep it really short you can use the step transformations that co
 In SpecFlow.Assist.Dynamic three transformations comes out of the box; from SpecFlow Table to dynamic instance,  from SpecFlow Table to List<dynamic> and transformation from SpecFlow Table to IEnumerable<dynamic>.  
 
 To use these add the following to your app.config-file (under the <specFlow>-node):
-
-    <stepAssemblies>
-        <stepAssembly assembly="SpecFlow.Assist.Dynamic" /> 
-    </stepAssemblies>
-
+```xml
+<stepAssemblies>
+  <stepAssembly assembly="SpecFlow.Assist.Dynamic" /> 
+</stepAssemblies>
+```
 That configuration is added by default with the NuGet installation script.
 
 Using this step arguments transformation is then as easy as:  
 Scenario:  
 
-    Scenario: Test property with step argrument transformation
-        Given I create a dynamic instance from this table using step argument transformation
-            | Name   | Age | Birth date | Length in meters |
-            | Marcus | 39  | 1972-10-09 | 1.96             |
-        Then the Name property should equal 'Marcus'  
-
+```cucumber
+Scenario: Test property with step argrument transformation
+    Given I create a dynamic instance from this table using step argument transformation
+        | Name   | Age | Birth date | Length in meters |
+        | Marcus | 39  | 1972-10-09 | 1.96             |
+    Then the Name property should equal 'Marcus'
+``` 
 Step:  
 ```c#
-    private dynamic _instance;
-    [Given(@"I create a dynamic instance from this table using step argument transformation")]
-    public void c(dynamic instance)
-    {
-        _instance = instance;
-    }
+private dynamic _instance;
 
-    [Then(@"the Name property should equal '(.*)'")]
-    public void NameShouldBe(string expectedValue)
-    {
-        ((string)_instance.Name).Should().Equal(expectedValue);
-    }  
+[Given(@"I create a dynamic instance from this table using step argument transformation")]
+public void c(dynamic instance)
+{
+    _instance = instance;
+}
+
+[Then(@"the Name property should equal '(.*)'")]
+public void NameShouldBe(string expectedValue)
+{
+    ((string)_instance.Name).Should().Equal(expectedValue);
+}
 ```
