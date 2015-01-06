@@ -20,32 +20,34 @@ So with this scenario:
         Then no set comparison exception should have been thrown
 
 You can use these steps to compare the set against the table:  
+```c#
+private IList<dynamic> _set; // holds state for the set between the steps
 
-    private IList<dynamic> _set; // holds state for the set between the steps
-    private DynamicSetComparisonException _exception; // Hold any exception thrown
-    [Given(@"I create a set of dynamic instances from this table")]
-    public void WithMethodBInding(Table table)
+private DynamicSetComparisonException _exception; // Hold any exception thrown
+
+[Given(@"I create a set of dynamic instances from this table")]
+public void WithMethodBInding(Table table)
+{
+    _set = table.CreateDynamicSet().ToList();
+}
+
+[When(@"I compare the set to this table")]
+public void CompareSetToInstance(Table table)
+{
+    try
     {
-        _set = table.CreateDynamicSet().ToList();   
+        // COMPARISON DONE HERE!
+        table.CompareToDynamicSet(_set);
     }
-
-    [When(@"I compare the set to this table")]
-    public void CompareSetToInstance(Table table)
+    catch (DynamicSetComparisonException ex)
     {
-        try
-        {
-            // COMPARISON DONE HERE!
-            table.CompareToDynamicSet(_set);
-        }
-        catch (DynamicSetComparisonException ex) 
-        {
-            _exception = ex;
-        }
+        _exception = ex;
     }
+}
 
-    [Then(@"no set comparison exception should have been thrown")]
-    public void NoSetExceptionThrown()
-    {
-        _exception.Should().Be.Null();
-    }
-
+[Then(@"no set comparison exception should have been thrown")]
+public void NoSetExceptionThrown()
+{
+    _exception.Should().Be.Null();
+}
+```
