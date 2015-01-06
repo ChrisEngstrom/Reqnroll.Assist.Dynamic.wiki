@@ -20,7 +20,7 @@ Scenario: Test property with step argrument transformation
         | Marcus | 39  | 1972-10-09 | 1.96             |
     Then the Name property should equal 'Marcus'
 ``` 
-Step:  
+Step definitions:  
 ```c#
 private dynamic _instance;
 
