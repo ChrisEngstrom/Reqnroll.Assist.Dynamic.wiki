@@ -9,7 +9,7 @@ Say that you have the following scenario:
             | Albert | 3   | 2008-01-24 | 1.03             |
             | Gustav | 1   | 2010-03-19 | 0.84             |
             | Arvid  | 1   | 2010-03-19 | 0.85             |
-        Then the 3 element
+        Then the 3 item should have Age equal to '1'
 
 Then you can use this code to create a list of dynamic objects
 
