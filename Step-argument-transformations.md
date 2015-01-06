@@ -20,7 +20,7 @@ Scenario:
         Then the Name property should equal 'Marcus'  
 
 Step:  
-
+```c#
     private dynamic _instance;
     [Given(@"I create a dynamic instance from this table using step argument transformation")]
     public void c(dynamic instance)
@@ -33,4 +33,4 @@ Step:
     {
         ((string)_instance.Name).Should().Equal(expectedValue);
     }  
-
+```
