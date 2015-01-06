@@ -12,7 +12,8 @@ Consider the following scenario:
         Then no instance comparison exception should have been thrown
 
 And then comparing it using the following step definitions:  
- 
+
+```c# 
     private dynamic _instance; // hold states between steps
     private DynamicInstanceComparisonException _exception; // hold any exceptions thrown
     
@@ -41,5 +42,6 @@ And then comparing it using the following step definitions:
     {
         _exception.Should().Be.Null();
     }  
+```
 
 Please note that an cast to object is made for the comparison. This has to do with the fact that extension methods and dynamic parameters doesn't play nice together. 
