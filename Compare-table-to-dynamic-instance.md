@@ -1,7 +1,7 @@
 You can compare a dynamic instance to a table with the CompareToDynamicInstance extension method. This is useful and very common.  
 
 Consider the following scenario:  
-
+```cucumber
     Scenario: Matching a dynamic instance against a table
         Given I create a dynamic instance from this table
             | Name   | Age | Birth date | Length in meters |
@@ -10,7 +10,7 @@ Consider the following scenario:
             | Name   | Age | Birth date | Length in meters |
             | Marcus | 39  | 1972-10-09 | 1.96             |
         Then no instance comparison exception should have been thrown
-
+```
 And then comparing it using the following step definitions:  
 
 ```c# 
