@@ -42,4 +42,4 @@ I've even put in some logging showing how the column was converted into a proper
 
 ## Property type conversions
 
-I had an idea for converting into some common types. Properties will be converted into `DateTime`, `double`, `bool` and `int`. It does a TryParse for each and falls back to ordinary strings if nothing fits.
+SpecFlow.Assist.Dynamic will try to do a basic value conversion. Properties will be converted into `DateTime`, `double`, `bool` and `int`. It does a TryParse for each and falls back to ordinary strings if nothing fits.
