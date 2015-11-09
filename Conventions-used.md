@@ -2,11 +2,44 @@ SpecFlow.Assist.Dynamic uses a few conventions that helps you keep your specific
 
 ## Column names to properties
 
-When translating column names to properties spaces are removed and each new word is capitalized. The first word is left alone though. So for example:  
-"Birth date" translates to "BirthDate"  
-"Total score" is translated to "TotalScore"  
-"age" is translated to "age"  
+When translating column names to properties spaces are removed and each new word is capitalised. The first word is left alone though. So for example:  
+
+* `Birth date" translates to `BirthDate` 
+* `Total score" is translated to `TotalScore`
+* `age` is translated to `age`
+
+### Reserved characters allowed
+You can even use reserved chars like `#$()` etc in your column names. SpecFlow.Assist.Dynamic will simply take those away. Any thing that is **not** `a-z`, `A-Z`, `1-9` or an underscore is stripped out.
+
+Here's some specs that show you how this works: 
+
+```gherkin
+Scenario: Using reserved C# characters in column names
+	When I create a dynamic instance from this table
+		| C$harp n@me (with strange chars) |
+		| A value | 
+	Then the CharpNmeWithStrangeChars property should equal 'A value'
+
+Scenario: Only alfa numeric characters, plus underscore is allowed in variable names
+       When I create a dynamic instance from this table
+		| My_Nice_Variable | My $$ Variable (needs clean up) |
+		| A value |  Another value |
+	Then the My_Nice_Variable property should equal 'A value'
+           And the MyVariableNeedsCleanUp property should equal 'Another value'
+
+Scenario: Using only reserved C# characters in column names
+	When I create a dynamic instance from this table
+		| $@() |
+		| A value | 
+	Then an exception with a nice error message about the property only containing reserved chars should be thrown
+```
+
+I've even put in some logging showing how the column was converted into a property:
+
+```
+ - converted  'C$harp n@me (with strange chars)' to property 'CharpNmeWithStrangeChars'
+```
 
 ## Property type conversions
 
-I had an idea for converting into some common types. I'm still not sure that it's a good idea but right now properties will be converted into DateTime, double, bool and int. It does a TryParse for each and falls back to ordinary strings if nothing fits.
+I had an idea for converting into some common types. Properties will be converted into `DateTime`, `double`, `bool` and `int`. It does a TryParse for each and falls back to ordinary strings if nothing fits.
