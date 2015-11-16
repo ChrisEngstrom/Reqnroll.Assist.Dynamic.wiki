@@ -1,12 +1,13 @@
-SpecFlow.Assist.Dynamic uses a few conventions that helps you keep your specification readable for non-technical team members and business users but still usable when translated to code:
+SpecFlow.Assist.Dynamic uses a few conventions, for conversion of Gherkin to code, that helps you keep your specification readable for non-technical team members and business users but still usable when translated to code:
 
 ## Column names to properties
 
 When translating column names to properties spaces are removed and each new word is capitalised. The first word is left alone though. So for example:  
 
-* `Birth date" translates to `BirthDate` 
-* `Total score" is translated to `TotalScore`
+* `Birth date` translates to `BirthDate`
+* `Total score` is translated to `TotalScore`
 * `age` is translated to `age`
+* `age average` is translated to `ageAverage`
 
 ### Reserved characters allowed
 You can even use reserved chars like `#$()` etc in your column names. SpecFlow.Assist.Dynamic will simply take those away. Any thing that is **not** `a-z`, `A-Z`, `1-9` or an underscore is stripped out.
@@ -34,9 +35,10 @@ Scenario: Using only reserved C# characters in column names
 	Then an exception with a nice error message about the property only containing reserved chars should be thrown
 ```
 
-I've even put in some logging showing how the column was converted into a property:
+There's some logging that shows how the conversions are made:
 
 ```
+ - converted  'Birth date' to property 'BirthDate'
  - converted  'C$harp n@me (with strange chars)' to property 'CharpNmeWithStrangeChars'
 ```
 
