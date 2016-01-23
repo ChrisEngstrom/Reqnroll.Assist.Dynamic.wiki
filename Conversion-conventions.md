@@ -21,7 +21,7 @@ Scenario: Using reserved C# characters in column names
 		| A value | 
 	Then the CharpNmeWithStrangeChars property should equal 'A value'
 
-Scenario: Only alfa numeric characters, plus underscore is allowed in variable names
+Scenario: Only alpha-numeric characters, plus underscore is allowed in variable names
        When I create a dynamic instance from this table
 		| My_Nice_Variable | My $$ Variable (needs clean up) |
 		| A value |  Another value |
