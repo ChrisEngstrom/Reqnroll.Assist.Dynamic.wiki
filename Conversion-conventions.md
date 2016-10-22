@@ -10,7 +10,7 @@ When translating column names to properties spaces are removed and each new word
 * `age average` is translated to `ageAverage`
 
 ### Reserved characters allowed
-You can even use reserved chars like `#$()` etc in your column names. SpecFlow.Assist.Dynamic will simply take those away. Any thing that is **not** `a-z`, `A-Z`, `1-9` or an underscore is stripped out.
+You can even use C#-reserved characters like `#$()` etc in your column names, if you really want to. SpecFlow.Assist.Dynamic will simply take those away. Any thing that is **not** `a-z`, `A-Z`, `1-9` or an underscore is stripped out.
 
 Here's some specs that show you how this works: 
 
@@ -44,4 +44,10 @@ There's some logging that shows how the conversions are made:
 
 ## Property type conversions
 
-SpecFlow.Assist.Dynamic will try to do a basic value conversion. Properties will be converted into `DateTime`, `double`, `bool` and `int`. It does a TryParse for each and falls back to ordinary strings if nothing fits.
+SpecFlow.Assist.Dynamic will try to do a basic value conversion too. It will try to convert by doing a `TryParse` in the following order: 
+
+1. First try to convert to `DateTime`
+1. Then to a `double`
+1. And then try to convert to `bool`
+1. Finally try to convert to an `int`. 
+1. If nothing works it falls back to the most normal case; a `string`
