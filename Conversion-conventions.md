@@ -42,7 +42,7 @@ There's some logging that shows how the conversions are made:
  - converted  'C$harp n@me (with strange chars)' to property 'CharpNmeWithStrangeChars'
 ```
 
-## Property type conversions
+## Property value type conversions
 
 SpecFlow.Assist.Dynamic will try to do a basic value conversion too. It will try to convert by doing a `TryParse` in the following order: 
 
@@ -51,3 +51,36 @@ SpecFlow.Assist.Dynamic will try to do a basic value conversion too. It will try
 1. And then try to convert to `bool`
 1. Finally try to convert to an `int`. 
 1. If nothing works it falls back to the most normal case; a `string`
+
+### Disabling type conversion
+There's an option to disable the type conversion of values for each of the main methods that SpecFlow.Assist.Dynamic is exposing:
+
+```c#
+public static ExpandoObject CreateDynamicInstance(this Table table, bool doTypeConversion = true){}
+public static IEnumerable<dynamic> CreateDynamicSet(this Table table, bool doTypeConversion = true){}
+public static void CompareToDynamicInstance(this Table table, dynamic instance, bool doTypeConversion = true){}
+public static void CompareToDynamicSet(this Table table, IList<dynamic> set, bool doTypeConversion = true){}
+```
+
+If the `doTypeConversion` is set to `false` only strings will be used. Here's an example feature showing this in action: 
+
+```cucumber
+Scenario: There's ways to disable type conversion for instance creation
+	When I create a dynamic instance from this table using no type conversion
+		| Name   | Age | Birth date | Length in meters |
+		| 012345 | 044 | 1972-13-09 | 1,96             | 
+	Then the Name value should still be '012345'
+	And the Age value should still be '044'
+	And the birth date should stil be '1972-13-09'
+	And length in meter should still be '1,96'
+```
+
+and the relevant step, in this scenario `When` could be implemented like this:
+
+```c#
+[Given(@"I create a dynamic instance from this table using no type conversion")]
+public void WhenICreateADynamicInstanceFromThisTableUsingNoTypeConversion(Table table)
+{
+  dynamic instance = table.CreateDynamicInstance(false);  
+}
+```
