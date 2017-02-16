@@ -1,8 +1,8 @@
-SpecFlow.Assist.Dynamic uses a few conventions, for conversion of Gherkin to code, that helps you keep your specification readable for non-technical team members and business users but still usable when translated to code:
+SpecFlow.Assist.Dynamic uses a few conventions for converting Gherkin to code that help you keep your specification readable for non-technical team members and business users, but is still usable when translated to code:
 
 ## Column names to properties
 
-When translating column names to properties spaces are removed and each new word is capitalised. The first word is left alone though. So for example:  
+When translating column names to properties, spaces are removed and each new word is capitalised. The first word is left alone though. So for example:  
 
 * `Birth date` translates to `BirthDate`
 * `Total score` is translated to `TotalScore`
@@ -10,9 +10,9 @@ When translating column names to properties spaces are removed and each new word
 * `age average` is translated to `ageAverage`
 
 ### Reserved characters allowed
-You can even use C#-reserved characters like `#$()` etc in your column names, if you really want to. SpecFlow.Assist.Dynamic will simply take those away. Any thing that is **not** `a-z`, `A-Z`, `1-9` or an underscore is stripped out.
+You can even use C#-reserved characters like `#$()` etc. in your column names, if you really want to. SpecFlow.Assist.Dynamic will simply remove these. Any characters that are **not** `a-z`, `A-Z`, `1-9` or an underscore are stripped out.
 
-Here's some specs that show you how this works: 
+Here are some specs that show you how this works: 
 
 ```gherkin
 Scenario: Using reserved C# characters in column names
@@ -35,7 +35,7 @@ Scenario: Using only reserved C# characters in column names
 	Then an exception with a nice error message about the property only containing reserved chars should be thrown
 ```
 
-There's some logging that shows how the conversions are made:
+There is also a logging function that outputs information on what conversions were made:
 
 ```
  - converted  'Birth date' to property 'BirthDate'
@@ -44,16 +44,16 @@ There's some logging that shows how the conversions are made:
 
 ## Property value type conversions
 
-SpecFlow.Assist.Dynamic will try to do a basic value conversion too. It will try to convert by doing a `TryParse` in the following order: 
+SpecFlow.Assist.Dynamic will also try to perform a basic value conversion. It will try to convert the value using `TryParse` in the following order: 
 
 1. First try to convert to `DateTime`
 1. Then to a `double`
 1. And then try to convert to `bool`
 1. Finally try to convert to an `int`. 
-1. If nothing works it falls back to the most normal case; a `string`
+1. If nothing works it falls back to the most normal case: a `string`
 
 ### Disabling type conversion
-There's an option to disable the type conversion of values for each of the main methods that SpecFlow.Assist.Dynamic is exposing:
+You can disable the type conversion of values for each of the main methods that SpecFlow.Assist.Dynamic exposes:
 
 ```c#
 public static ExpandoObject CreateDynamicInstance(this Table table, bool doTypeConversion = true){}
@@ -62,7 +62,7 @@ public static void CompareToDynamicInstance(this Table table, dynamic instance, 
 public static void CompareToDynamicSet(this Table table, IList<dynamic> set, bool doTypeConversion = true){}
 ```
 
-If the `doTypeConversion` is set to `false` only strings will be used. Here's an example feature showing this in action: 
+If `doTypeConversion` is set to `false`, only strings will be used. Here's an example feature showing this in action: 
 
 ```cucumber
 Scenario: There's ways to disable type conversion for instance creation
