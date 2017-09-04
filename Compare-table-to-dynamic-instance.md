@@ -29,7 +29,7 @@ public void ComparingAgainstDynamicInstance(Table table)
     try
     {
         // COMPARISION DONE HERE
-        table.CompareToDynamicInstance((object)State.OriginalInstance);
+        table.CompareToDynamicInstance((object)_instance);
     }
     catch (DynamicInstanceComparisonException ex)
     {
